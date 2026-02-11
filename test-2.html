@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>Color Grid</title>
+
+        <style>
+            body {
+                margin: 0;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                min-height: 100vh;
+                background: #111;
+            }
+
+            #container {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+                gap: 4px;
+                width: 90%;
+            }
+
+            .color-box {
+                height: 50px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-size: 10px;
+                color: white;
+                font-family: monospace;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div id="container"></div>
+
+        <script>
+            const container = document.getElementById("container");
+            const fragment = document.createDocumentFragment();
+
+            // Helper to convert number (0–255) to 2-digit hex
+            const toHex = (num) => num.toString().padStart(2, "0");
+
+            // Instead of 16M colors (too much),
+            // we step by 32 for performance (256/32 = 8 steps)
+            for (let r = 0; r < 24; r++) {
+                for (let g = 0; g < 60; g++) {
+                    for (let b = 0; b < 60; b++) {
+                        const color = `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+
+                        const div = document.createElement("div");
+                        div.className = "color-box";
+                        div.style.background = color;
+                        div.textContent = color;
+
+                        fragment.appendChild(div);
+                    }
+                }
+            }
+
+            container.appendChild(fragment);
+        </script>
+    </body>
+</html>

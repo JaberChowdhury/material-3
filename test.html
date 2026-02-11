@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+    <head>
+        <meta charset="utf-8" />
+
+        <title>my awesome title</title>
+    </head>
+    <style media="screen">
+        body {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+    </style>
+    <body>
+        <h1 id="color_text"></h1>
+        <script type="text/javascript">
+            const h1_title = document.getElementById("color_text");
+            const body = document.getElementsByTagName("body");
+
+            const fix_one_digit = (digit) => {
+                if (digit < 9) {
+                    return "0" + digit;
+                } else {
+                    return digit;
+                }
+            };
+
+            console.log({ body });
+            setInterval(() => {
+                let time = new Date();
+                const text =
+                    "#" +
+                    fix_one_digit(time.getHours()) +
+                    fix_one_digit(time.getMinutes()) +
+                    fix_one_digit(time.getSeconds());
+                h1_title.innerHTML = text;
+
+                body[0].style.background = text;
+            }, 1000);
+        </script>
+    </body>
+</html>
